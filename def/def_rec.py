@@ -1,42 +1,29 @@
 """
 Створення прямокутника за допомогою цикла for
 """
-import turtle as t
+from turtle import *
 import random
-
-def rectangle(r_x, r_y, rec_len, color_line, color_bg):
-    t.up()
-    t.goto(r_x, r_y)
-    t.down()
-    t.color(color_line, color_bg)
-    t.begin_fill()
+def sq(w):
     for i in range(4):
-        t.forward(rec_len)
-        t.left(90)
-    t.end_fill()
+          forward(w)
+          left(90)
 
+speed(0)
+setup(800, 800)
+colors = ['red', 'CadetBlue', 'CadetBlue1', 'CadetBlue2', 'CadetBlue3', 'CadetBlue4',
+'DarkSeaGreen', 'DarkSeaGreen1', 'DarkSeaGreen2', 'DarkSeaGreen3', 'DarkSeaGreen4']
+up()
 
-t.title('circle')
-t.setup(840, 802)
-t.color('brown', 'orange')
-t.width(1)
-# малюємо вісь x
-t.setposition(-400, 0)
-t.forward(800)
-# малюємо вісь y
-t.up()
-t.goto(0, -400)
-t.down()
-t.left(90)
-t.forward(800)
-# переходимо в початок координат
-t.up()
-t.setheading(0)
-t.width(3)
-# розпичинаю малювати прямокутник
-for _ in range(10):
-    x = random.randint(-400, 300)
-    y = random.randint(-400, 300)
-    width = random.randint(10, 100)
-    rectangle(x,y, width, 'black', 'blue')
-t.mainloop()
+for j in range(50):
+    dist = random.randint(5, 30)
+    x = random.randint(-350, 350)
+    y = random.randint(-350, 350)
+    goto(x, y)
+    random.shuffle(colors)
+    color('black', random.choice(colors))
+    down()
+    begin_fill()
+    sq(dist)
+    end_fill()
+    up()
+mainloop()
